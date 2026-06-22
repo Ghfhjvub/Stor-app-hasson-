@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HASSON IT | الموقع الرسمي الاحترافي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* 1. الإعدادات العامة والمتغيرات */
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff0055;
+            --bg-deep: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-color: #f5f5f5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-color);
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 2. قسم الستائر (Hero Section) مع خلفية ثابتة تحتها */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .curtain-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            z-index: 1;
+        }
+
+        /* الستائر الأربعة كشريط فيلم متعاكس */
+        .curtain {
+            width: 25%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) contrast(1.2);
+            border-left: 2px solid rgba(0, 243, 255, 0.3);
+            border-right: 2px solid rgba(0, 243, 255, 0.3);
+            transition: transform 0.1s linear;
+            will-change: transform;
+        }
+
+        .curtain:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&q=80&w=800'); }
+        .curtain:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&q=80&w=800'); }
+        .curtain:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1601333144130-8cbb312386b6?auto=format&fit=crop&q=80&w=800'); }
+        .curtain:nth-child(4) { background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800'); }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 60px 0;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.2) 0%, rgba(5,5,5,0.6) 100%);
+            pointer-events: none;
+        }
+
+        .site-name {
+            font-family: 'Urbanist', sans-serif;
+            font-size: 5.5rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            color: #fff;
+            text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+            margin-top: 50px;
+        }
+
+        .pulse-button-wrapper {
+            position: relative;
+            cursor: pointer;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            pointer-events: auto;
+        }
+
+        .pulse-button {
+            width: 70px;
+            height: 70px;
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px var(--neon-pink);
+            z-index: 5;
+            transition: 0.3s;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            border-radius: 50%;
+            animation: pulsate 2s infinite linear;
+        }
+
+        .pulse-ring:nth-child(1) { animation-delay: 0s; }
+        .pulse-ring:nth-child(2) { animation-delay: 0.5s; }
+        .pulse-ring:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes pulsate {
+            0% { width: 70px; height: 70px; opacity: 1; }
+            100% { width: 180px; height: 180px; opacity: 0; }
+        }
+
+        /* 3. المحتوى الرئيسي */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+            margin-bottom: 120px;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0,243,255,0.4);
+            margin-bottom: 60px;
+            text-align: center;
+            font-weight: 900;
+        }
+
+        /* 4. قسم التطبيقات والأيقونات المربعة */
+        .apps-showcase {
+            display: grid;
+            grid-template-columns: 1fr 450px;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .apps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .app-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 20px 25px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+        }
+
+        .app-item:hover {
+            border-color: var(--neon-blue);
+            transform: translateX(-8px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
+        }
+
+        .app-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .app-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .app-details h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .stars {
+            color: #ffcc00;
+            font-size: 0.9rem;
+        }
+
+        .download-btn {
+            background: linear-gradient(90deg, var(--neon-pink), #ff4d88);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            box-shadow: 0 0 15px var(--neon-pink);
+            transform: scale(1.05);
+        }
+
+        /* لغات البرمجة */
+        .languages-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .lang-icon {
+            padding: 18px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 12px;
+            font-family: 'Urbanist', sans-serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--neon-blue);
+            border: 1px solid rgba(0,243,255,0.08);
+        }
+
+        /* 5. قسم معرض الأعمال */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .work-link {
+            background: #111;
+            border: 1px solid var(--glass-border);
+            padding: 45px 20px;
+            border-radius: 14px;
+            text-align: center;
+            color: #fff;
+            font-size: 1.35rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: block;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .work-link:hover {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+            transform: translateY(-6px);
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.25);
+        }
+
+        /* 6. قسم التعليقات */
+        .comments-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .comment-form {
+            background: var(--glass-bg);
+            padding: 30px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .comment-form input, .comment-form textarea {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--glass-border);
+            padding: 15px;
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            outline: none;
+        }
+
+        .comment-form input:focus, .comment-form textarea:focus { border-color: var(--neon-blue); }
+
+        .comment-db {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 20px;
+            height: 350px;
+            overflow-y: auto;
+        }
+
+        .comment-entry {
+            background: rgba(255,255,255,0.02);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-right: 3px solid var(--neon-blue);
+        }
+
+        /* 7. الفوتر مع منصات التواصل الاجتماعي الحقيقية */
+        footer {
+            background: linear-gradient(to top, #010101 0%, #0a0a0a 100%);
+            padding: 90px 10% 40px 10%;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-col h4 {
+            color: var(--neon-blue);
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            font-weight: 900;
+        }
+
+        .footer-col p, .footer-col li {
+            color: #888;
+            line-height: 1.8;
+            list-style: none;
+            margin-bottom: 10px;
+        }
+
+        /* أنماط أزرار السوشيال ميديا في الفوتر */
+        .footer-social-links {
+            display: flex;
+            gap: 15px;
+            font-size: 1.6rem;
+            margin-top: 15px;
+        }
+
+        .footer-social-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-social-links a.tiktok:hover { color: #ff0055; transform: scale(1.2); }
+        .footer-social-links a.youtube:hover { color: #ff0000; transform: scale(1.2); }
+        .footer-social-links a.facebook:hover { color: #1877f2; transform: scale(1.2); }
+        .footer-social-links a.whatsapp:hover { color: #25D366; transform: scale(1.2); }
+
+        /* التجاوب مع الشاشات */
+        @media (max-width: 992px) {
+            .apps-showcase, .comments-section, .footer-grid { grid-template-columns: 1fr; }
+            .works-grid { grid-template-columns: repeat(2, 1fr); }
+            .site-name { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section">
+        <div class="curtain-container">
+            <div class="curtain"></div>
+            <div class="curtain"></div>
+            <div class="curtain"></div>
+            <div class="curtain"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="site-name">HASSON IT</h1>
+
+            <div class="pulse-button-wrapper" id="startScroll">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="pulse-button">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-container" id="mainContent">
+
+        <section class="reveal">
+            <h2 class="section-title">التطبيقات والتحميلات المباشرة</h2>
+            <div class="apps-showcase">
+                <div class="apps-list">
+                    
+                    <div class="app-item">
+                        <div class="app-meta">
+                            <img src="1.jpeg" class="app-icon" alt="لعبه المعلم">
+                            <div class="app-details">
+                                <h3>تعلم البرمجه </h3>
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="triggerDirectDownload('game.zip')">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> تنزيل فوراً
+                        </button>
+                    </div>
+
+                    <div class="app-item">
+                        <div class="app-meta">
+                            <img src="2.jpg" class="app-icon" alt="تطبيق تعلم البرمجة">
+                            <div class="app-details">
+                                <h3>لعبه المعلم </h3>
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="triggerDirectDownload('game2.zip')">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> تنزيل فوراً
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="languages-card">
+                    <h3>بيئة التطوير واللغات الأساسية</h3>
+                    <p style="color: #666; margin-top: 10px;">تم بناء وتشفير هذه الحزم البرمجية بالاعتماد على 5 لغات أساسية:</p>
+                    <div class="lang-grid">
+                        <div class="lang-icon">HTML</div>
+                        <div class="lang-icon">CSS</div>
+                        <div class="lang-icon">JS</div>
+                        <div class="lang-icon">PYTHON</div>
+                        <div class="lang-icon" style="grid-column: span 2;">C++</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal">
+            <h2 class="section-title">معرض أعمالي (صفحات الويب)</h2>
+            <div class="works-grid">
+                <a href="https://ghfhjvub.github.io/Wellpepper/" target="_blank" class="work-link">تحميل خلفيات </a>
+                <a href="https://ghfhjvub.github.io/Play-mods-gta5/" target="_blank" class="work-link">ملفات gta5</a>
+                <a href="https://ghfhjvub.github.io/Hassan-tk/" target="_blank" class="work-link">موقع تعلم البرمجه</a>
+                <a href="https://ghfhjvub.github.io/Well-pepper/" target="_blank" class="work-link">الموقع الرابع</a>
+                <a href="https://ghfhjvub.github.io/HASSANGAMING/" target="_blank" class="work-link">ملفي الشخصي</a>
+                <a href="https://ghfhjvub.github.io/Sudan-sky/" target="_blank" class="work-link">حجوزات طيران </a>
+            </div>
+        </section>
+
+        <section class="reveal">
+            <h2 class="section-title">تعليقات الزوار والعملاء</h2>
+            <div class="comments-section">
+                <form class="comment-form" id="commentForm">
+                    <input type="text" id="nameInput" placeholder="اسمك الكريم" required>
+                    <textarea id="msgInput" rows="5" placeholder="أدخل تعليقك الفخم هنا..." required></textarea>
+                    <button type="submit" class="download-btn" style="width: 100%; justify-content: center;">حفظ في قاعدة البيانات</button>
+                </form>
+                <div class="comment-db" id="commentList"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>HASSON IT</h4>
+                <p>رؤية تقنية فريدة تدمج بين دقة الأكواد وفخامة التصميم. نعمل على تصميم وتطوير بيئات برمجية متطورة تلبي تطلعات المستقبل الرقمي.</p>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li>الرئيسية</li>
+                    <li>المشاريع والأعمال</li>
+                    <li>مركز التحميل الفوري</li>
+                    <li>قاعدة بيانات الزوار</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>الدعم التقني</h4>
+                <ul>
+                    <li>contact@hassonit.dev</li>
+                    <li>+249 118944652</li>
+                    <li>الخدمات الذكية والحلول المتكاملة</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>منصاتنا التقنية</h4>
+                <div class="footer-social-links">
+                    <a href="https://www.tiktok.com/@123hassan548" target="_blank" class="tiktok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://youtube.com/@hassonnetlifyapp?si=IRuJcH2dylC6fAr7" target="_blank" class="youtube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/اكتب_صفحتك_هنا" target="_blank" class="facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://wa.me/249118944652" target="_blank" class="whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 جميع الحقوق محفوظة لـ HASSON IT | تم التصميم والتطوير بأعلى معايير جودة الويب الفاخرة.
+        </div>
+    </footer>
+
+    <script>
+        // 1. الأنميشن والتمرير السلس عند ضغط زر الأسفل المشع
+        document.getElementById('startScroll').addEventListener('click', () => {
+            document.getElementById('mainContent').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 2. نظام حركة شريط الفيلم السينمائي المتعاكس (واحدة للأعلى والأخرى للأسفل)
+        window.addEventListener('scroll', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const curtains = document.querySelectorAll('.curtain');
+            let scrollY = window.scrollY;
+
+            // تطبيق تأثير الفيلم المتعاكس عند السكرول لأسفل لتظهر الصور المخبأة بالخلف
+            curtains.forEach((c, i) => {
+                if (i % 2 === 0) {
+                    // الستارة الأولى والثالثة تتحرك للأسفل
+                    c.style.transform = `translateY(${scrollY * 1.2}px)`;
+                } else {
+                    // الستارة الثانية والرابعة تتحرك للأعلى
+                    c.style.transform = `translateY(${-scrollY * 1.2}px)`;
+                }
+            });
+
+            reveals.forEach(reveal => {
+                let windowHeight = window.innerHeight;
+                let revealTop = reveal.getBoundingClientRect().top;
+                if (revealTop < windowHeight - 100) {
+                    reveal.classList.add('active');
+                }
+            });
+        });
+
+        // 3. دالة التحميل الفوري والمباشر للملفات الاصيلة والمضغوطة من سيرفرك
+        function triggerDirectDownload(fileUrl) {
+            const link = document.createElement('a');
+            link.href = fileUrl; // مسار الملف الفعلي الذي تضعه أنت
+            link.setAttribute('download', ''); // تفعيل أمر التنزيل التلقائي الحقيقي
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // 4. نظام إدارة قاعدة البيانات المحلية للتعليقات (LocalStorage)
+        const commentForm = document.getElementById('commentForm');
+        const commentList = document.getElementById('commentList');
+
+        function loadComments() {
+            const data = JSON.parse(localStorage.getItem('hasson_comments')) || [];
+            commentList.innerHTML = '';
+            data.reverse().forEach(c => {
+                const div = document.createElement('div');
+                div.className = 'comment-entry';
+                div.innerHTML = `<strong>${escapeHTML(c.name)}</strong><p>${escapeHTML(c.msg)}</p>`;
+                commentList.appendChild(div);
+            });
+        }
+
+        commentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('nameInput').value.trim();
+            const msg = document.getElementById('msgInput').value.trim();
+            const data = JSON.parse(localStorage.getItem('hasson_comments')) || [];
+            
+            if(name && msg) {
+                data.push({ name, msg });
+                localStorage.setItem('hasson_comments', JSON.stringify(data));
+                commentForm.reset();
+                loadComments();
+            }
+        });
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
+        }
+
+        // تهيئة البيانات عند فتح الموقع مباشرة
+        loadComments();
+    </script>
+</body>
+</html>
